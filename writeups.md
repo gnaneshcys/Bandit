@@ -8,6 +8,7 @@
 > 
 Commands used:
  ls           # shows the files in the folder
+ 
 cat readme/    # shows what is written inside the file
 
 ```BANDIT 1 -- 2```:
