@@ -35,7 +35,7 @@ cat "./spaces in this filename"
 > 
  Commands used:
  cd inhere
-> 
+
 ls -a  
 
 cat .hidden  
@@ -45,7 +45,7 @@ cat .hidden
 >
 Commands used:
 cd inhere
->
+
 file ./*       # tells the type of every file
 
 cat ./-file07  
@@ -55,9 +55,9 @@ cat ./-file07
 >
 Commands used:
 cd inhere
->
+
 find . -type f -size 1033c ! -executable   # searches by type, size and permission
->
+
 cat ./maybehere07/.file2                   # path shown by find
 
 ```BANDIT 6 -- 7```:
@@ -65,7 +65,7 @@ cat ./maybehere07/.file2                   # path shown by find
 >
 Commands used:
 find / -user bandit7 -group bandit6 -size 33c 2>/dev/null   # 2>/dev/null hides "permission denied" errors (or) we can use 2>&-
->
+
 cat /var/lib/dpkg/info/bandit7.password
 
 ```BANDIT 7 -- 8```:
