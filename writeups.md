@@ -17,7 +17,7 @@ cat readme
 > 
  Commands used:
  ls
-> 
+
 cat ./-     
 
 ```BANDIT 2 -- 3```:
@@ -27,7 +27,7 @@ and also we need to keep "" for the entire file name to treat it as a single fil
 > 
  Commands used:
  ls
-> 
+
 cat "./spaces in this filename"  
 
 ```BANDIT 3 -- 4```:
