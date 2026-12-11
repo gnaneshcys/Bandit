@@ -9,9 +9,7 @@ so we enter ssh bandit0@bandit.labs.overthewire.org -p 2220 and bandit0 as passw
 The password for next level is in readme file .So, we need to verify that the readme  file is in home directory by using ls command. Next we need to run 'cat readme' to read the contents of the file.
 > 
 ```Commands used:```
-
- ```ls```           
- 
+```ls```           
 ```cat readme  ```
 
 ```BANDIT 1 -- 2```:
