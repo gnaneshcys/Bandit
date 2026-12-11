@@ -53,7 +53,7 @@ cat ./-file07
 ```
 ```BANDIT 5 -- 6```:
 
-In this level, I had to find one file inside many folders with a given size and some other conditions. I used the find command with the size 1033 bytes and the not-executable option. It showed only one file, and I opened it with cat to get the password.
+In this level, I had to find one file inside  with a given size and other conditions. I used the find command with the size 1033 bytes and the not-executable option. It showed only one file, and I opened it with cat to get the password.
 ```
 Commands used:
 cd inhere
@@ -84,7 +84,7 @@ sort data.txt | uniq -u       ```# sort arranges lines, uniq -u shows lines that
 ```
 ```BANDIT 9 -- 10```:
 
-The file data.txt had  unreadable data. I used the strings command to take out only the readable text and used grep to find the lines with several equal signs. The password was written after those signs.
+The file data.txt had  unreadable data. I used the strings command to take only the readable text and used grep to find the lines with equal signs. The password was written after those signs.
 ```
 Commands used:
 strings data.txt | grep "=="         ```# strings shows readable text, grep filters it.```
@@ -98,7 +98,7 @@ base64 -d data.txt        ```# -d means decode```
 ```
 ```BANDIT 11 -- 12```:
 
-In this level, all the letters in data.txt were rotated by 13 places (ROT13). I used the tr command to move the letters back to normal. After that, the text became readable and showed the password.
+In this level, all the letters in data.txt were rotated by 13 places . I used the tr command to move the letters back to normal. After that, the text became normal and showed the password.
 ```
 Commands used:
 cat data.txt | tr 'A-Za-z' 'N-ZA-Mn-za-m'        ```# swaps every letter by 13 places```
