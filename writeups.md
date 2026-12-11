@@ -16,8 +16,8 @@ cat readme
 
 ```BANDIT 1 -- 2```:
 
- ```Connect to level1 by using ssh command. Verify the file '-' exists in your home directory  by using ls command .
- Next we need to give prefix for the filename with ./ so cat treats it as a file path instead of typing 'cat -' as cat command treat '-' as a flag .```
+ ```Connect to level1 by using ssh command. Verify the file '-' exists in your home directory  by using ls command .```
+``` Next we need to give prefix for the filename with ./ so cat treats it as a file path instead of typing 'cat -' as cat command treat '-' as a flag .```
 >
  Commands used:
  
@@ -27,9 +27,9 @@ cat ./-
 
 ```BANDIT 2 -- 3```:
 
- ```connect to the level2 by using ssh command. Verify the file '--spaces in this filename--' exists in your home directory . 
- Next we need to give prefix for the filename with ./ so cat treats it as a file path
-and also we need to keep "" for the entire file name to treat it as a single file name.```
+ ```connect to the level2 by using ssh command. Verify the file '--spaces in this filename--' exists in your home directory .``` 
+ ```Next we need to give prefix for the filename with ./ so cat treats it as a file path```
+```and also we need to keep "" for the entire file name to treat it as a single file name.```
  
  Commands used:
  
