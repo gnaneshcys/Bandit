@@ -51,7 +51,7 @@ Commands used:
 
 cd inhere
 
-file ./*       # tells the type of every file
+file ./*      ```# tells the type of every file```
 
 cat ./-file07  
 
@@ -62,16 +62,16 @@ Commands used:
 
 cd inhere
 
-find . -type f -size 1033c ! -executable      # searches by type, size and permission
+find . -type f -size 1033c ! -executable      ```# searches by type, size and permission```
 
-cat ./maybehere07/.file2                      # path shown by find
+cat ./maybehere07/.file2                     ``` # path shown by find```
 
 ```BANDIT 6 -- 7```:
 >The password file was somewhere on the whole server. It had the owner bandit7, the group bandit6 and a size of 33 bytes. I used find from the root folder with these conditions and added 2>/dev/null to hide the error messages. I opened the file it showed and got the password.
 >
 Commands used:
 
-find / -user bandit7 -group bandit6 -size 33c 2>/dev/null      # 2>/dev/null hides "permission denied" errors (or) we can use 2>&-
+find / -user bandit7 -group bandit6 -size 33c 2>/dev/null      ```# 2>/dev/null hides "permission denied" errors (or) we can use 2>&-```
 
 cat /var/lib/dpkg/info/bandit7.password
 
@@ -80,32 +80,32 @@ cat /var/lib/dpkg/info/bandit7.password
 >
 Commands used:
 
-grep millionth data.txt        # shows only the line that has this word
+grep millionth data.txt       ``` # shows only the line that has this word```
 
 ```BANDIT 8 -- 9```:
 >The password was the only line in data.txt that appeared one time, and all other lines were repeated. I used the sort command first, because uniq only works on lines that are next to each other. Then I used uniq -u to show the single line, which was the password.
 >
 Commands used:
 
-sort data.txt | uniq -u       # sort arranges lines, uniq -u shows lines that occur only once.
+sort data.txt | uniq -u       ```# sort arranges lines, uniq -u shows lines that occur only once.```
 
 ```BANDIT 9 -- 10```:
 >The file data.txt had  unreadable data. I used the strings command to take out only the readable text and used grep to find the lines with several equal signs. The password was written after those signs.
 >
 Commands used:
 
-strings data.txt | grep "=="         # strings shows readable text, grep filters it.
+strings data.txt | grep "=="         ```# strings shows readable text, grep filters it.```
 
 ```BANDIT 10 -- 11```:
 >The data in data.txt was encoded in base64. I used the base64 command with the -d option to decode it. The decoded text showed the password.
 >
 Commands used:
 
-base64 -d data.txt        # -d means decode
+base64 -d data.txt        ```# -d means decode```
 
 ```BANDIT 11 -- 12```:
 >In this level, all the letters in data.txt were rotated by 13 places (ROT13). I used the tr command to move the letters back to normal. After that, the text became readable and showed the password.
 >
 Commands used:
 
-cat data.txt | tr 'A-Za-z' 'N-ZA-Mn-za-m'        # swaps every letter by 13 places
+cat data.txt | tr 'A-Za-z' 'N-ZA-Mn-za-m'        ```# swaps every letter by 13 places```
