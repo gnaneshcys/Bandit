@@ -6,7 +6,7 @@
 ```BANDIT 0 -- 1```:
 > The password for next level is in readme file .So, we need to verify that the readme  file is in home directory by using ls command. Next we need to run 'cat readme' to read the contents of the file.
 > 
-Commands used:
+```Commands used:```
  ls           
  
 cat readme  
