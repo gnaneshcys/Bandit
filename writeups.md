@@ -1,6 +1,6 @@
 ```BANDIT 0``` :
 
- `` ssh(secure shell) command is a terminal tool used to connect or control computer over a encrypted network.``
+  ssh(secure shell) command is a terminal tool used to connect or control computer over a encrypted network.
 ```ssh basic syntax is username@hostname and to specify port number we use -p.``` 
 ```so we enter ssh bandit0@bandit.labs.overthewire.org -p 2220 and bandit0 as password to connect to bandit.```
 
