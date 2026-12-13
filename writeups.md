@@ -103,3 +103,91 @@ In this level, all the letters in data.txt were rotated by 13 places . I used th
 Commands used:
 cat data.txt | tr 'A-Za-z' 'N-ZA-Mn-za-m'        ```# swaps every letter by 13 places```
 ```
+```Level 12 to 13```
+
+I made a temporary folder, copied the file there and changed it back to a normal file with xxd -r. Then I kept checking the type with the file command and opened it with gzip, bzip2 or tar until I got the password.
+The password for the next level is **qQYQiHOBPR8zR61qxYqX45quvihF2uzk**
+```
+mktemp -d
+mkdir first  (in tmp)
+cp data.txt /tmp/first/mydir
+xxd -r data.txt > mydir     
+file mydir
+mv mydir mydir.gz
+gzip -d mydir.gz
+mv mydir mydir.bz2
+bzip2 -d mydir.bz2
+mv mydir mydir.tar
+tar -xf mydir.tar```
+cat data8.bin
+```
+
+
+```Level 13 to 14```
+
+I used cat command and copied the txt  and left the bandit server , used nano command to store the text in the file key and  changed the permissions of file key .used the ssh and logined , used ls and got the password.The password for the next level is **aaWecNkG4FhxJQxz07uiwzVP6bJiYS65**
+```
+cat ssh.privatekey
+chmod 600 key
+ssh -i key bandit14@bandit.labs.overthewire.org -p 2220
+```
+
+```Level 14 to 15```
+
+ I had to send the current password to port 30000 on localhost. I used the nc (netcat) command to connect to that port. After I typed the password, the server replied with the password of the next level.
+The password for the next level is **pbLYuZtTg4MgaqfJx8jbA9gKKGqM68A7**
+```
+nc localhost 30000   
+```
+
+```Level 15 to 16```
+
+This time the password had to be sent to port 30001, but using SSL. I used the openssl s_client command to make a secure connection to that port. After I sent the current password, the server gave me the next password.
+The password for the next level is **kS0Hf0u5HiXFwKMKFqXvPdOTNGGa0X8V**
+
+```
+openssl s_client -connect localhost:30001   
+```
+
+```Level 16 to 17```
+
+I had to find which port between 31000 and 32000 was open and used SSL. I scanned the ports with nmap and then tried the open ones with openssl s_client. Only one port gave back a private key instead of repeating my message. I saved this key in a file named key, gave it safe permission and used it to log into the next level.
+The password for the next level is **pWXMAZoxGC8JmDMfmT5MGEsobMM3vnj2**
+```
+nmap -p 31000-32000 localhost                
+openssl s_client -connect localhost:31790    
+chmod 600 key                     
+ssh -i key bandit17@bandit.labs.oberthewire.org -p 2220
+```
+
+```Level 17 to 18```
+
+There were two files, passwords.old and passwords.new, and the password was the only line that was changed. I used the diff command to compare both files. The line shown from the new file was the password.
+The password for the next level is **OQxXZjELndr90zuhOTDYBEomI0SZITXI**
+```
+diff passwords.old passwords.new   
+```
+
+```Level 18 to 19```
+
+ I gave the command in the ssh line itself, before the login finished. This way the readme file was shown and I got the password.
+The password for the next level is **KpsOfPkcP7i1FlIExk2QEjyt6dw8dxZI**
+```
+ssh bandit18@bandit.labs.overthewire.org -p 2220 cat readme  
+```
+```Level 19 to 20```
+
+there was a special program named bandit20-do that runs commands as the user bandit20. I used it to read the password file of bandit20. The command printed the password on the screen.
+The password for the next level is **pIjcunZ0fK2vmp3IwfG8Vf7VhxD6pOA**
+```
+./bandit20-do cat /etc/bandit_pass/bandit20  
+```
+
+```Level 20 to 21```
+
+There was a program named suconnect that connects to a port and checks if the given password is correct. First I started a listener with nc on one terminal and put the current password into it in the background. Then I ran suconnect on the another terminal, and it sent back the next password in firat terminal.
+The password for the next level is **bW9kBv5WC3P4yoDyf12LSdGuNz5ka6hY**
+```
+ nc -lvp 1234 &   
+./suconnect 1234                            
+```
