@@ -157,7 +157,7 @@ The password for the next level is **pWXMAZoxGC8JmDMfmT5MGEsobMM3vnj2**
 nmap -p 31000-32000 localhost                
 openssl s_client -connect localhost:31790    
 chmod 600 key                     
-ssh -i key bandit17@bandit.labs.oberthewire.org -p 2220
+ssh -i key bandit17@bandit.labs.overthewire.org -p 2220
 ```
 
 ```Level 17 to 18```
